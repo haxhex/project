@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Calendar, MapPin, Package } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const featuredProducts = [
   {
@@ -55,6 +56,8 @@ const featuredProducts = [
 ];
 
 export const ProductsPreview: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,7 +68,7 @@ export const ProductsPreview: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="text-emerald-600 font-semibold mb-2"
           >
-            Our Product Range
+            {t('products.ourProductRange')}
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -73,7 +76,7 @@ export const ProductsPreview: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-4xl font-bold text-gray-900 mb-4"
           >
-            Premium Export Products
+            {t('products.premiumExportProducts')}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -81,7 +84,7 @@ export const ProductsPreview: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-xl text-gray-600 max-w-3xl mx-auto"
           >
-            Carefully selected and certified products meeting international quality standards
+            {t('products.carefullySelected')}
           </motion.p>
         </div>
 
@@ -104,7 +107,7 @@ export const ProductsPreview: React.FC = () => {
                 {/* Badge */}
                 <div className="absolute top-4 left-4">
                   <span className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    {product.badge}
+                    {t(`products.${product.badge.toLowerCase().replace(/[^a-zA-Z]/g, '')}`)}
                   </span>
                 </div>
                 {/* Overlay */}
@@ -141,7 +144,7 @@ export const ProductsPreview: React.FC = () => {
                   to={`/products/${product.category}/${product.slug}`}
                   className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-semibold transition-colors group"
                 >
-                  View Details
+                  {t('products.viewDetails')}
                   <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -160,7 +163,7 @@ export const ProductsPreview: React.FC = () => {
             to="/products"
             className="inline-flex items-center bg-gradient-to-r from-emerald-500 to-blue-600 text-white px-8 py-4 rounded-full hover:shadow-lg transition-all duration-300 font-semibold"
           >
-            View All Products
+            {t('products.viewAllProducts')}
             <ArrowRight className="w-5 h-5 ml-2" />
           </Link>
         </motion.div>

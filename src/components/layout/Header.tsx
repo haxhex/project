@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, Phone, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguage } from '../../contexts/LanguageContext';
+import { LanguageSwitcher } from '../common/LanguageSwitcher';
 
 export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,29 +21,29 @@ export const Header: React.FC = () => {
   }, []);
 
   const navigation = [
-    { name: 'Home', href: '/' },
+    { name: t('nav.home'), href: '/' },
     {
-      name: 'Products',
+      name: t('nav.products'),
       href: '/products',
       dropdown: [
-        { name: 'Fresh Fruits', href: '/products?category=fruits' },
-        { name: 'Vegetables', href: '/products?category=vegetables' },
-        { name: 'Dried Fruits', href: '/products?category=dried' },
-        { name: 'Nuts & Seeds', href: '/products?category=nuts' },
+        { name: t('nav.freshFruits'), href: '/products?category=fruits' },
+        { name: t('nav.vegetables'), href: '/products?category=vegetables' },
+        { name: t('nav.driedFruits'), href: '/products?category=dried' },
+        { name: t('nav.nutsSeeds'), href: '/products?category=nuts' },
       ]
     },
-    { name: 'About Us', href: '/about' },
+    { name: t('nav.about'), href: '/about' },
     {
-      name: 'Quality',
+      name: t('nav.quality'),
       href: '/certifications',
       dropdown: [
-        { name: 'Certifications', href: '/certifications' },
-        { name: 'Logistics', href: '/logistics' },
-        { name: 'Pricing', href: '/pricing' },
+        { name: t('nav.certifications'), href: '/certifications' },
+        { name: t('nav.logistics'), href: '/logistics' },
+        { name: t('nav.pricing'), href: '/pricing' },
       ]
     },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/contact' },
+    { name: t('nav.blog'), href: '/blog' },
+    { name: t('nav.contact'), href: '/contact' },
   ];
 
   return (
@@ -136,12 +139,13 @@ export const Header: React.FC = () => {
             </nav>
 
             {/* CTA Button */}
-            <div className="hidden md:flex items-center">
+            <div className="hidden md:flex items-center space-x-4">
+              <LanguageSwitcher />
               <Link
                 to="/rfq"
                 className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white px-4 py-2 rounded-full hover:shadow-lg transition-all duration-300 font-medium text-sm"
               >
-                Request Quote
+                {t('nav.requestQuote')}
               </Link>
             </div>
 
@@ -195,8 +199,11 @@ export const Header: React.FC = () => {
                   className="block w-full bg-gradient-to-r from-emerald-500 to-blue-600 text-white text-center py-3 rounded-lg font-medium mt-4"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  Request Quote
+                  {t('nav.requestQuote')}
                 </Link>
+                <div className="mt-4 pt-4 border-t border-gray-200">
+                  <LanguageSwitcher />
+                </div>
               </div>
             </motion.div>
           )}

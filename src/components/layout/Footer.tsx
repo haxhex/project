@@ -4,9 +4,11 @@ import {
   Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram,
   Award, Shield, Truck, Globe
 } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="bg-gray-900 text-white">
@@ -20,12 +22,11 @@ export const Footer: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-bold text-xl">FreshExport Pro</h3>
-                <p className="text-gray-400 text-sm">Premium Quality Exports</p>
+                <p className="text-gray-400 text-sm">{t('footer.premiumQualityExports')}</p>
               </div>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Leading exporter of premium fresh fruits and vegetables with over 15 years of 
-              experience in international trade. Certified quality, reliable logistics.
+              {t('footer.companyDescription')}
             </p>
             <div className="flex space-x-4">
               <Facebook className="w-5 h-5 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors" />
@@ -37,16 +38,16 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-lg mb-4 text-white">Quick Links</h4>
+            <h4 className="font-semibold text-lg mb-4 text-white">{t('footer.quickLinks')}</h4>
             <ul className="space-y-2">
               {[
-                { name: 'About Us', href: '/about' },
-                { name: 'Products', href: '/products' },
-                { name: 'Certifications', href: '/certifications' },
-                { name: 'Logistics', href: '/logistics' },
-                { name: 'Pricing', href: '/pricing' },
-                { name: 'Blog', href: '/blog' },
-                { name: 'FAQ', href: '/faq' },
+                { name: t('footer.aboutUs'), href: '/about' },
+                { name: t('footer.products'), href: '/products' },
+                { name: t('footer.certifications'), href: '/certifications' },
+                { name: t('footer.logistics'), href: '/logistics' },
+                { name: t('footer.pricing'), href: '/pricing' },
+                { name: t('footer.blog'), href: '/blog' },
+                { name: t('footer.faq'), href: '/faq' },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
@@ -62,12 +63,12 @@ export const Footer: React.FC = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-semibold text-lg mb-4 text-white">Contact Info</h4>
+            <h4 className="font-semibold text-lg mb-4 text-white">{t('footer.contactInfo')}</h4>
             <div className="space-y-3">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
                 <div className="text-sm text-gray-300">
-                  <p className="font-medium">UAE Office:</p>
+                  <p className="font-medium">{t('footer.uaeOffice')}</p>
                   <p>Dubai International City</p>
                   <p>P.O. Box 12345, Dubai, UAE</p>
                 </div>
@@ -85,7 +86,7 @@ export const Footer: React.FC = () => {
 
           {/* Trust Indicators */}
           <div>
-            <h4 className="font-semibold text-lg mb-4 text-white">Trust & Quality</h4>
+            <h4 className="font-semibold text-lg mb-4 text-white">{t('footer.trustQuality')}</h4>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex items-center space-x-2">
@@ -106,10 +107,9 @@ export const Footer: React.FC = () => {
                 </div>
               </div>
               <div className="bg-gray-800 rounded-lg p-4">
-                <h5 className="font-medium text-sm mb-2">Export Destinations</h5>
+                <h5 className="font-medium text-sm mb-2">{t('footer.exportDestinations')}</h5>
                 <p className="text-gray-400 text-xs leading-relaxed">
-                  Serving 25+ countries across Middle East, Europe, Asia, and Africa 
-                  with reliable cold-chain logistics.
+                  {t('footer.exportDestinationsDesc')}
                 </p>
               </div>
             </div>
@@ -119,18 +119,12 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-gray-400 text-sm">
-            © {currentYear} FreshExport Pro. All rights reserved.
+            © {currentYear} FreshExport Pro. {t('footer.allRightsReserved')}
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link to="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">
-              Terms of Service
-            </Link>
-            <Link to="/compliance" className="text-gray-400 hover:text-white text-sm transition-colors">
-              Compliance
-            </Link>
+            <Link to="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">{t('footer.privacyPolicy')}</Link>
+            <Link to="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">{t('footer.termsOfService')}</Link>
+            <Link to="/compliance" className="text-gray-400 hover:text-white text-sm transition-colors">{t('footer.compliance')}</Link>
           </div>
         </div>
       </div>

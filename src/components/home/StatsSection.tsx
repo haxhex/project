@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, Users, Globe, Award } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const stats = [
   {
@@ -30,6 +31,8 @@ const stats = [
 ];
 
 export const StatsSection: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="py-20 bg-gradient-to-r from-emerald-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +43,7 @@ export const StatsSection: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="text-emerald-600 font-semibold mb-2"
           >
-            Trusted Global Partner
+            {t('stats.trustedGlobalPartner')}
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -48,7 +51,7 @@ export const StatsSection: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-4xl font-bold text-gray-900 mb-4"
           >
-            Export Excellence by Numbers
+            {t('stats.exportExcellenceByNumbers')}
           </motion.h2>
         </div>
 
@@ -65,8 +68,8 @@ export const StatsSection: React.FC = () => {
                 <stat.icon className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-4xl font-bold text-gray-900 mb-2">{stat.number}</h3>
-              <h4 className="text-xl font-semibold text-gray-800 mb-2">{stat.label}</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">{stat.description}</p>
+              <h4 className="text-xl font-semibold text-gray-800 mb-2">{t(`stats.${stat.label.toLowerCase().replace(/[^a-zA-Z]/g, '')}`)}</h4>
+              <p className="text-gray-600 text-sm leading-relaxed">{t(`stats.${stat.label.toLowerCase().replace(/[^a-zA-Z]/g, '')}Desc`)}</p>
             </motion.div>
           ))}
         </div>
@@ -81,15 +84,15 @@ export const StatsSection: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
               <h4 className="text-3xl font-bold text-emerald-600 mb-2">2,500+</h4>
-              <p className="text-gray-600">Containers Exported Annually</p>
+              <p className="text-gray-600">{t('stats.containersExported')}</p>
             </div>
             <div>
               <h4 className="text-3xl font-bold text-blue-600 mb-2">99.2%</h4>
-              <p className="text-gray-600">On-Time Delivery Rate</p>
+              <p className="text-gray-600">{t('stats.onTimeDelivery')}</p>
             </div>
             <div>
               <h4 className="text-3xl font-bold text-yellow-600 mb-2">4.9/5</h4>
-              <p className="text-gray-600">Customer Satisfaction Score</p>
+              <p className="text-gray-600">{t('stats.customerSatisfactionScore')}</p>
             </div>
           </div>
         </motion.div>

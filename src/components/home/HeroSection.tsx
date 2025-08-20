@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, Download, MessageCircle, Star, Shield, Truck, Globe } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const heroSlides = [
   {
@@ -26,6 +27,7 @@ const heroSlides = [
 
 export const HeroSection: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -71,7 +73,7 @@ export const HeroSection: React.FC = () => {
                   transition={{ delay: 0.3 }}
                   className="text-emerald-400 font-medium text-lg"
                 >
-                  {heroSlides[currentSlide].subtitle}
+                  {t(`hero.subtitle${currentSlide + 1}`)}
                 </motion.p>
                 <motion.h1
                   key={currentSlide}
@@ -80,7 +82,7 @@ export const HeroSection: React.FC = () => {
                   transition={{ delay: 0.4 }}
                   className="text-5xl lg:text-7xl font-bold leading-tight"
                 >
-                  {heroSlides[currentSlide].title}
+                  {t(`hero.title${currentSlide + 1}`)}
                 </motion.h1>
                 <motion.p
                   key={`desc-${currentSlide}`}
@@ -89,7 +91,7 @@ export const HeroSection: React.FC = () => {
                   transition={{ delay: 0.6 }}
                   className="text-xl text-gray-200 max-w-lg leading-relaxed"
                 >
-                  {heroSlides[currentSlide].description}
+                  {t(`hero.description${currentSlide + 1}`)}
                 </motion.p>
               </div>
 
@@ -102,15 +104,15 @@ export const HeroSection: React.FC = () => {
               >
                 <div className="flex items-center space-x-2">
                   <Shield className="w-5 h-5 text-yellow-400" />
-                  <span>GLOBALG.A.P Certified</span>
+                  <span>{t('hero.globalGAPCertified')}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Truck className="w-5 h-5 text-blue-400" />
-                  <span>Cold-Chain Logistics</span>
+                  <span>{t('hero.coldChainLogistics')}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Globe className="w-5 h-5 text-green-400" />
-                  <span>25+ Export Destinations</span>
+                  <span>{t('hero.exportDestinations')}</span>
                 </div>
               </motion.div>
 
@@ -125,16 +127,16 @@ export const HeroSection: React.FC = () => {
                   to="/rfq"
                   className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white px-8 py-4 rounded-full hover:shadow-2xl transition-all duration-300 font-semibold flex items-center justify-center group"
                 >
-                  Request Quote Now
+                  {t('hero.requestQuoteNow')}
                   <ChevronRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <button className="border-2 border-white text-white px-8 py-4 rounded-full hover:bg-white hover:text-gray-900 transition-all duration-300 font-semibold flex items-center justify-center">
                   <Download className="w-5 h-5 mr-2" />
-                  Download Catalog
+                  {t('hero.downloadCatalog')}
                 </button>
                 <button className="bg-green-600 text-white px-6 py-4 rounded-full hover:bg-green-700 transition-colors flex items-center justify-center">
                   <MessageCircle className="w-5 h-5 mr-2" />
-                  WhatsApp
+                  {t('hero.whatsapp')}
                 </button>
               </motion.div>
             </motion.div>
@@ -146,27 +148,27 @@ export const HeroSection: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20"
             >
-              <h3 className="text-2xl font-bold text-white mb-6">Quick Export Info</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">{t('hero.quickExportInfo')}</h3>
               
               <div className="space-y-6">
                 <div>
-                  <h4 className="text-emerald-400 font-semibold mb-2">Response Time</h4>
-                  <p className="text-white">24-hour quote response guaranteed</p>
+                  <h4 className="text-emerald-400 font-semibold mb-2">{t('hero.responseTime')}</h4>
+                  <p className="text-white">{t('hero.responseTime24h')}</p>
                 </div>
                 
                 <div>
-                  <h4 className="text-emerald-400 font-semibold mb-2">Minimum Orders</h4>
-                  <p className="text-white">Flexible MOQ from 1 container</p>
+                  <h4 className="text-emerald-400 font-semibold mb-2">{t('hero.minimumOrders')}</h4>
+                  <p className="text-white">{t('hero.flexibleMOQ')}</p>
                 </div>
                 
                 <div>
-                  <h4 className="text-emerald-400 font-semibold mb-2">Payment Terms</h4>
-                  <p className="text-white">LC, T/T, CAD accepted</p>
+                  <h4 className="text-emerald-400 font-semibold mb-2">{t('hero.paymentTerms')}</h4>
+                  <p className="text-white">{t('hero.paymentAccepted')}</p>
                 </div>
                 
                 <div>
-                  <h4 className="text-emerald-400 font-semibold mb-2">Shipping</h4>
-                  <p className="text-white">FOB, CIF, EXW available</p>
+                  <h4 className="text-emerald-400 font-semibold mb-2">{t('hero.shipping')}</h4>
+                  <p className="text-white">{t('hero.shippingAvailable')}</p>
                 </div>
 
                 <div className="pt-4 border-t border-white/20">
@@ -177,8 +179,8 @@ export const HeroSection: React.FC = () => {
                     <Star className="w-5 h-5 text-yellow-400 fill-current" />
                     <Star className="w-5 h-5 text-yellow-400 fill-current" />
                   </div>
-                  <p className="text-sm text-gray-200">4.9/5 Customer Satisfaction</p>
-                  <p className="text-xs text-gray-300">Based on 200+ reviews</p>
+                  <p className="text-sm text-gray-200">4.9/5 {t('hero.customerSatisfaction')}</p>
+                  <p className="text-xs text-gray-300">{t('hero.basedOnReviews')}</p>
                 </div>
               </div>
             </motion.div>
